@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Students</h2>
+
+{% if students %}
+<table>
+  <tr>
+    <th>Roll No</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Date of Birth</th>
+    <th>Address</th>
+    <th>Actions</th>
+  </tr>
+  {% for student in students %}
+  <tr>
+    <td>{{ student.roll_number }}</td>
+    <td>{{ student.name }}</td>
+    <td>{{ student.email }}</td>
+    <td>{{ student.course.name }}</td>
+    <td>{{ student.date_of_birth }}</td>
+    <td>{{ student.address|default:"—" }}</td>
+    <td>
+      <div class="table-actions">
+        <a href="{% url 'student:edit_student' student.id %}" class="action-btn edit-btn">Edit</a>
+        <a href="{% url 'student:delete_student' student.id %}" class="action-btn delete-btn"
+          onclick="return confirm('Are you sure you want to delete this student?');">
+          Delete
+        </a>
+      </div>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No students found.</p>
+{% endif %}
+{% endblock %}

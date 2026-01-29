@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #c676a5;
+      margin: 0;
+      padding: 0;
+    }
+    header{
+        
+        text-align:center ;
+        
+        
+        color: rgb(255, 253, 253);
+        text-shadow:1px 1px 5px #e600d3ca;
+        }
+    header::first-letter{
+            color: rgba(242, 255, 0, 0.781);
+        }
+        
+nav {
+      text-align: center;
+      margin: 15px;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      background-color: #864396ab;
+      padding: 8px 15px;
+      border-radius: 5px;
+      margin: 0 5px;
+    }
+    nav a:hover {
+      background-color: #c860cb;
+    }
+    .container {
+      width: 80%;
+      margin: 20px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      background-color: #8f79b8;
+    }
+    th {
+      background-color: #c675ba;
+      color: white;
+    }
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    input, select, textarea {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: fit-content;
+      background-color: #c0b8478e;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    /* actions container */
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* common button look for links */
+.action-btn {
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.addnew {
+  display: inline-block;
+  text-decoration: none;
+  background: linear-gradient(135deg, #6f42c1, #b983ff);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+/* edit */
+.edit-btn {
+  background-color: #b54adc;
+}
+.edit-btn:hover {
+  background-color: #95409c;
+  transform: translateY(-1px);
+}
+
+/* delete */
+.delete-btn {
+  background-color: #de6773;
+}
+.delete-btn:hover {
+  background-color: #bb2d3b;
+  transform: translateY(-1px);
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Management System</h1>
+  </header>
+
+  <nav>
+    <a href="{% url 'student:home' %}">Home</a>
+    <a href="{% url 'student:add_student' %}">Add Student</a>
+    <a href="{% url 'student:manage_courses' %}">Manage Courses</a>
+  </nav>
+
+  <div class="container">
+    {% block content %}
+    {% endblock %}
+  </div>
+</body>
+</html>

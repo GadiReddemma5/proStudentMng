@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Courses</h2>
+
+<a href="{% url 'student:add_courses' %}" class="addnew">+Add New Course</a>
+
+{% if courses %}
+<table>
+  <tr>
+    <th>Course Name</th>
+    <th>Description</th>
+    <th>Actions</th>
+  </tr>
+  {% for course in courses %}
+  <tr>
+    <td>{{ course.name }}</td>
+    <td>{{ course.description|default:"—" }}</td>
+   <td>
+      <a href="{% url 'student:delete_course' course.id %}"
+         class="action-btn delete-btn"
+         onclick="return confirm('Delete this course?');">
+         Delete
+      </a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No courses found.</p>
+{% endif %}
+{% endblock %}
